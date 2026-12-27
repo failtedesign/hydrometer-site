@@ -357,6 +357,9 @@ export class AppComponent {
 <p>An entry with design system packages and no Angular names in the catalog gets one warning, because every design system tag in it is a guess:</p>
 <pre tabindex="0"><code class="language-text">ds-components.json has no Angular names for platforms.angular, so its design system tags are matched by Angular's naming convention and marked guessed. Draft the catalog with init --catalog-only, or add each component's selector under &quot;angular&quot;.
 </code></pre>
+<p>When there's no <code>ds-components.json</code> at all, the warning says so instead. That happens when <code>init</code> ran before the design system packages were installed, since it drafts the catalog from them:</p>
+<pre tabindex="0"><code class="language-text">There's no ds-components.json, so the design system tags in platforms.angular are matched by Angular's naming convention and marked guessed. Install the design system packages and draft it with init --catalog-only, or write one with each component's selector under &quot;angular&quot;.
+</code></pre>
 <p>The convention can be wrong in these ways:</p>
 <ul>
 <li><strong>A class that doesn't follow the convention.</strong> <code>export class Button</code> with <code>selector: 'ds-btn'</code> gives the tag <code>button</code>, which matches nothing. <code>&lt;ds-btn&gt;</code> is <code>unresolved</code>.</li>

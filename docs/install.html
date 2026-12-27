@@ -148,6 +148,12 @@ npm uninstall -g hydrometer
 <p>For a project, use the same commands without <code>-g</code>. Each version's changes are in the package's <code>CHANGELOG.md</code>.</p>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <p><strong><code>npm warn EBADENGINE Unsupported engine</code>.</strong> Node is older than 22. Update Node; Hydrometer may not run on older versions.</p>
+<p><strong>PowerShell says <code>hydrometer.ps1 cannot be loaded because running scripts is disabled on this system</code>.</strong> It happens on Windows' default settings, for <code>hydrometer</code>, <code>hydro</code> and <code>npx</code> alike. npm installs a PowerShell script to launch each command, and PowerShell picks it first, but Windows' default execution policy, <code>Restricted</code>, doesn't run scripts. It isn't a fault in Hydrometer. Any one of these gets round it:</p>
+<ul>
+<li>Run <code>hydrometer.cmd</code>, or <code>npx.cmd hydrometer</code>, in place of <code>hydrometer</code> or <code>npx hydrometer</code>. That needs no change to settings.</li>
+<li>Use Command Prompt, which isn't affected.</li>
+<li>Allow local scripts for your own account, once: <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>. Check it with <code>Get-ExecutionPolicy</code>, which then prints <code>RemoteSigned</code>.</li>
+</ul>
 <p><strong><code>hydrometer: command not found</code> after a global install.</strong> npm's global folder isn't on your <code>PATH</code>. <code>npm prefix -g</code> prints the folder; its <code>bin</code> folder needs to be on the <code>PATH</code>. Or run <code>npx hydrometer</code> instead.</p>
 <p><strong><code>npm audit signatures</code> says a package has a missing or invalid attestation.</strong> For Hydrometer, that means the version wasn't published by the repo's release workflow, or was changed after it was. Don't use it, and <a href="https://github.com/failtedesign/hydrometer/security/advisories/new">report it privately</a>, as <a href="https://github.com/failtedesign/hydrometer/security/policy">the security policy</a> says.</p>
 <p><strong><code>npm audit signatures</code> says <code>found no installed dependencies to audit</code>.</strong> It ran outside a project, or on a global install. Run it in a project folder, as in <a href="#check-its-provenance">Check its provenance</a>.</p>
